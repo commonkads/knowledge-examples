@@ -1,0 +1,26 @@
+name: server-health-monitoring
+goal: "Determine the health status of server metrics against defined thresholds."
+roles:
+  input: [case-data]
+  output: [monitoring-result]
+template: data-driven-monitoring
+role-mappings:
+  norms: inference/norms.yml
+  ontology: domain/schema.yml
+  abstraction: inference/abstraction.md
+  tolerance: inference/tolerance.md
+input:
+  type: object
+  properties:
+    historicalData:
+      type: array
+    currentMetrics:
+      type: object
+output:
+  type: object
+  properties:
+    verdict:
+      type: string
+      enum: [Normal, Warning, Breach]
+    deviations:
+      type: array

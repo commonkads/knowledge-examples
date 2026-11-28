@@ -1,6 +1,15 @@
-name: Vital Signs Assessment
-task: assessment
-psm: assessment-with-abstraction
+name: vital-signs-assessment
+goal: "Assess whether vital sign readings are within clinically acceptable ranges."
+roles:
+  input: [case-data]
+  output: [assessment-result]
+template: assessment-with-abstraction
+role-mappings:
+  ontology: domain/schema.yml
+  norms: inference/norms.yml
+  abstraction: inference/abstraction.md
+  evaluation: inference/evaluation.md
+  selection: inference/selection.md
 input:
   type: object
   required: [PatientType, HeartRate, BloodPressureSystolic, RespiratoryRate, OxygenSaturation]
@@ -31,9 +40,3 @@ output:
       type: array
     failed:
       type: array
-knowledge:
-  ontologyPath: ontology/health-domain.yml
-  normsPath: health/vital-signs-assessment/norms.yml
-  abstractionPath: health/vital-signs-assessment/abstraction.md
-  evaluationPath: health/vital-signs-assessment/evaluation.md
-  selectionPath: health/vital-signs-assessment/selection.md
