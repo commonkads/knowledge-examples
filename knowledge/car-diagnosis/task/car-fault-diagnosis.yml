@@ -1,0 +1,30 @@
+name: car-fault-diagnosis
+goal: "Identify the most likely root cause of reported car faults."
+roles:
+  input: [case-data]
+  output: [diagnosis]
+template: causal-covering
+role-mappings:
+  norms: inference/hypotheses.yml
+  ontology: domain/schema.yml
+  abstraction: inference/abstraction.md
+  fault-model: inference/fault-model.md
+input:
+  type: object
+  properties:
+    complaint:
+      type: string
+    symptoms:
+      type: array
+output:
+  type: object
+  properties:
+    verdict:
+      type: string
+      enum: [Healthy, Fault]
+    confirmed:
+      type: array
+    refuted:
+      type: array
+    unverified:
+      type: array
