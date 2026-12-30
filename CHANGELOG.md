@@ -1,5 +1,11 @@
 # @commonkads/knowledge-examples
 
+## 3.1.0
+
+### Minor Changes
+
+- Add apple-classification example knowledge domain for the classification template.
+
 ## 3.0.0
 
 ### Major Changes
