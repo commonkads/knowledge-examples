@@ -1,5 +1,5 @@
 # Candidate fault hypotheses for car diagnosis.
-# The hypothesise step passes this file verbatim into the verify prompt as the
+# The hypothesize step passes this file verbatim into the verify prompt as the
 # list of faults to evaluate against the observed symptoms.
 
 hypotheses:
