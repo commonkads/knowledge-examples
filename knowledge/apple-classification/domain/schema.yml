@@ -1,0 +1,37 @@
+# Apple Domain Ontology
+
+entities:
+  Apple:
+    description: >
+      An apple described by its observable attributes. Used both as the case
+      to classify, where any subset of fields may be observed, and as a
+      variety's typical profile.
+    fields:
+      color:
+        type: enum
+        values: [red, green, yellow, mixed]
+        description: Dominant skin color of the apple.
+      taste:
+        type: enum
+        values: [sweet, tart, balanced]
+        description: Overall flavor profile of the flesh.
+      firmness:
+        type: enum
+        values: [soft, medium, firm]
+        description: Resistance of the flesh when pressed.
+      size:
+        type: enum
+        values: [small, medium, large]
+        description: Physical size of the apple.
+
+  Variety:
+    description: >
+      A named apple variety. Each instance is a candidate category for
+      classification.
+    fields:
+      name:
+        type: string
+        description: The variety name, unique among candidates.
+      typical:
+        type: Apple
+        description: The attribute values typical for the variety.

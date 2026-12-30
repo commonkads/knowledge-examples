@@ -1,0 +1,18 @@
+# Candidate apple varieties for classification.
+# Each entry is an instance of the Variety type defined in domain/schema.yml.
+# Attribute values in typical must come from the Apple type's enums in domain/schema.yml.
+# The generate step passes this file verbatim into the classification prompt as
+# the list of candidate categories to evaluate against the observed attributes.
+
+varieties:
+  - name: Granny Smith
+    typical: {color: green, taste: tart, firmness: firm, size: medium}
+
+  - name: Fuji
+    typical: {color: mixed, taste: sweet, firmness: firm, size: large}
+
+  - name: Gala
+    typical: {color: mixed, taste: sweet, firmness: medium, size: medium}
+
+  - name: Red Delicious
+    typical: {color: red, taste: sweet, firmness: soft, size: large}

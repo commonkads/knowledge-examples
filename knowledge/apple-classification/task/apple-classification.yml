@@ -1,0 +1,42 @@
+name: apple-classification
+goal: "Classify an apple by evaluating it against the candidate varieties."
+roles:
+  input: [case-data]
+  output: [classification]
+template: classification
+role-mappings:
+  categories: inference/varieties.yml
+  ontology: domain/schema.yml
+  matching: inference/matching.md
+# Input enums mirror the Apple type in domain/schema.yml.
+input:
+  type: object
+  properties:
+    color:
+      type: string
+      enum: [red, green, yellow, mixed]
+    taste:
+      type: string
+      enum: [sweet, tart, balanced]
+    firmness:
+      type: string
+      enum: [soft, medium, firm]
+    size:
+      type: string
+      enum: [small, medium, large]
+  additionalProperties: false
+output:
+  type: object
+  properties:
+    matches:
+      type: array
+      items:
+        type: object
+        properties:
+          category:
+            type: string
+          result:
+            type: string
+            enum: [match, no-match, unknown]
+          reason:
+            type: string
