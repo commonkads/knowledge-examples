@@ -1,5 +1,11 @@
 # @commonkads/knowledge-examples
 
+## 3.1.2
+
+### Patch Changes
+
+- car-diagnosis: the header comment in `inference/hypotheses.yml` now refers to the `hypothesize` step (the engine renamed it from `hypothesise` in 0.10.0). The comment is part of the text the engine passes into the `verify` prompt, so the prompt wording changes by one word; the hypotheses and rules are unchanged.
+
 ## 3.1.1
 
 ### Patch Changes
